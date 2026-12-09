@@ -29,11 +29,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.ec2_managed_prefix_lists : (
+        contains(["IPv4", "IPv6"], v.address_family)
+      )
+    ])
+    error_message = "must be one of: \"IPv4\", \"IPv6\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.ec2_managed_prefix_lists : (
         v.max_entries >= 1
       )
     ])
     error_message = "must be at least 1"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
